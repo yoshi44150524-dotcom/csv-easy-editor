@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CSVファイルを簡単に加工できる無料ツール"
+    />
+    <title>CSV Easy Editor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">▦</span>
+          <span>CSV Easy Editor</span>
+        </div>
+        <span class="header-label">無料CSV加工ツール</span>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro">
+        <h1>CSVファイルを、もっと簡単に。</h1>
+        <p>
+          CSVファイルの読み込み・加工・ダウンロードを
+          ブラウザ上で簡単に行えます。
+        </p>
+      </section>
+
+      <section class="card upload-section">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <div>
+            <h2>CSVファイルを読み込む</h2>
+            <p>加工したいCSVファイルを選択してください。</p>
+          </div>
+        </div>
+
+        <div class="upload-area">
+          <div class="upload-icon">↑</div>
+          <p class="upload-title">CSVファイルを選択してください</p>
+          <p class="upload-description">対応形式：.csv</p>
+          <button class="primary-button" type="button" id="uploadButton">
+            ファイルを選択
+          </button>
+          <input type="file" id="csvFile" accept=".csv,text/csv" hidden />
+          <p class="file-notice">
+            ※UTF-8形式のCSVに対応しています。Shift_JIS／CP932形式のCSVは、UTF-8形式に変換してからご利用ください。
+          </p>
+        </div>
+      </section>
+
+      <section class="card processing-section">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <div>
+            <h2>データを加工する</h2>
+            <p>必要な加工処理を選択してください。</p>
+          </div>
+        </div>
+
+        <div class="tool-buttons">
+          <button
+            id="removeBlankRowsButton"
+            class="tool-button"
+            type="button"
+            disabled
+          >
+            <span class="tool-icon">⌫</span>
+            空白行削除
+          </button>
+          <button
+            id="removeDuplicateRowsButton"
+            class="tool-button"
+            type="button"
+            disabled
+          >
+            <span class="tool-icon">▤</span>
+            重複行削除
+          </button>
+          <button
+            id="showColumnControlsButton"
+            class="tool-button"
+            type="button"
+            disabled
+          >
+            <span class="tool-icon">▥</span>
+            不要列削除
+          </button>
+          <button
+            id="showKeepColumnsControlsButton"
+            class="tool-button"
+            type="button"
+            disabled
+          >
+            <span class="tool-icon">⌕</span>
+            列の抽出
+          </button>
+        </div>
+
+        <div class="undo-area">
+          <button id="undoButton" class="tool-button" type="button" disabled>
+            <span class="tool-icon">↶</span>
+            元に戻す
+          </button>
+        </div>
+      </section>
+
+      <section class="card preview-section">
+        <div class="section-heading">
+          <span class="step">03</span>
+          <div>
+            <h2>データを確認する</h2>
+            <p>読み込んだCSVの内容をここに表示します。</p>
+          </div>
+        </div>
+
+        <!-- 空白行削除の操作エリア -->
+        <div id="blankRowsControls" class="column-controls" hidden>
+          <h3>空白行削除</h3>
+          <p>すべてのセルが空白の行を削除します。</p>
+
+          <button id="executeRemoveBlankRowsButton" type="button">
+            空白行削除を実行
+          </button>
+          <p id="blankRowsResult" class="operation-result" hidden></p>
+        </div>
+
+        <!-- 重複行削除の操作エリア -->
+        <div id="duplicateRowsControls" class="column-controls" hidden>
+          <h3>重複行削除</h3>
+          <p>内容が完全に一致する重複行を削除します。</p>
+
+          <button id="executeRemoveDuplicateRowsButton" type="button">
+            重複行削除を実行
+          </button>
+          <p id="duplicateRowsResult" class="operation-result" hidden></p>
+        </div>
+
+        <!-- 列操作の操作エリア -->
+        <div id="columnControls" class="column-controls" hidden>
+          <h3 id="columnControlsTitle">列の操作</h3>
+          <p id="columnControlsDescription">操作したい列を選択してください。</p>
+
+          <div id="columnCheckboxes"></div>
+
+          <div class="column-buttons">
+            <button id="removeSelectedColumnsButton" type="button" hidden>
+              選択した列を削除
+            </button>
+
+            <button id="keepSelectedColumnsButton" type="button" hidden>
+              選択した列だけを残す
+            </button>
+          </div>
+          <p id="columnResult" class="operation-result" hidden></p>
+        </div>
+
+        <div class="preview-area" id="previewArea">
+          <div class="empty-state">
+            <div class="empty-icon">▤</div>
+            <p>まだデータが読み込まれていません。</p>
+            <span>CSVファイルを選択すると、ここに表示されます。</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="download-section">
+        <div>
+          <h2>加工したデータを保存</h2>
+          <p>加工完了後、CSVまたはExcelファイルとしてダウンロードできます。</p>
+        </div>
+        <button
+          id="downloadButton"
+          class="download-button"
+          type="button"
+          disabled
+        >
+          ↓ CSVをダウンロード
+        </button>
+        <button id="downloadExcelButton" disabled>
+          ↓ Excel形式でダウンロード
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 CSV Easy Editor</p>
+      <p>CSV files are processed in your browser.</p>
+    </footer>
+
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
