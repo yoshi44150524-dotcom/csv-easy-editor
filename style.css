@@ -207,6 +207,7 @@ button:disabled {
 
 .preview-area {
   min-height: 190px;
+  max-height: 400px;
   border: 1px solid #e8edf3;
   border-radius: 8px;
   overflow: auto;
@@ -340,6 +341,9 @@ button:disabled {
 .preview-table th {
   background-color: #f1f5f9;
   font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 
 .preview-table tr:nth-child(even) {
@@ -719,4 +723,42 @@ button:disabled {
   .footer-copyright {
     font-size: 12px;
   }
+}
+
+/* 列の一括選択・解除エリア */
+.column-selection-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* 一括選択・解除ボタン */
+.column-selection-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.column-selection-buttons button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #475569;
+  font-size: 13px;
+  transition: background-color 0.2s;
+}
+
+.column-selection-buttons button:hover {
+  background-color: #e2e8f0;
+}
+
+/* 選択中の列数 */
+.column-selection-count {
+  color: #64748b;
+  font-size: 13px;
+  font-weight: 600;
 }

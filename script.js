@@ -9,6 +9,18 @@ const removeDuplicateRowsButton = document.getElementById(
 );
 
 const columnCheckboxes = document.getElementById("columnCheckboxes");
+
+// 列の一括選択・解除ボタン
+const selectAllColumnsButton = document.getElementById(
+  "selectAllColumnsButton",
+);
+
+const deselectAllColumnsButton = document.getElementById(
+  "deselectAllColumnsButton",
+);
+
+// 選択中の列数表示
+const columnSelectionCount = document.getElementById("columnSelectionCount");
 const removeSelectedColumnsButton = document.getElementById(
   "removeSelectedColumnsButton",
 );
@@ -166,6 +178,8 @@ showColumnControlsButton.addEventListener("click", function () {
   hideAllControls();
   clearOperationResults();
 
+  columnMode = "delete";
+
   columnControlsTitle.textContent = "不要列の削除";
   columnControlsDescription.textContent = "削除したい列を選択してください。";
 
@@ -186,6 +200,8 @@ showKeepColumnsControlsButton.addEventListener("click", function () {
   hideAllControls();
   clearOperationResults();
 
+  columnMode = "keep";
+
   columnControlsTitle.textContent = "列の抽出";
   columnControlsDescription.textContent = "残したい列を選択してください。";
 
@@ -202,6 +218,10 @@ showKeepColumnsControlsButton.addEventListener("click", function () {
 });
 
 let csvData = [];
+
+// 列操作のモード
+let columnMode = "keep";
+
 // 元に戻すためのデータ保存
 let previousCsvData = null;
 
@@ -347,6 +367,7 @@ function displayColumnCheckboxes() {
   columnCheckboxes.innerHTML = "";
 
   if (csvData.length === 0) {
+    updateColumnSelectionCount();
     return;
   }
 
@@ -359,7 +380,7 @@ function displayColumnCheckboxes() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.value = index;
-    checkbox.checked = true;
+    checkbox.checked = columnMode === "keep";
 
     const text = document.createElement("span");
     text.textContent = header || `列${index + 1}`;
@@ -369,6 +390,9 @@ function displayColumnCheckboxes() {
 
     columnCheckboxes.appendChild(label);
   });
+
+  // 選択中の列数を更新
+  updateColumnSelectionCount();
 }
 
 // 選択されている列番号を取得
@@ -381,6 +405,49 @@ function getSelectedColumns() {
     .filter((checkbox) => checkbox.checked)
     .map((checkbox) => Number(checkbox.value));
 }
+
+// 選択中の列数を更新
+function updateColumnSelectionCount() {
+  const checkboxes = columnCheckboxes.querySelectorAll(
+    'input[type="checkbox"]',
+  );
+
+  const totalCount = checkboxes.length;
+  const selectedCount = getSelectedColumns().length;
+
+  columnSelectionCount.textContent = `${selectedCount} / ${totalCount} 列選択中`;
+}
+
+// すべての列を選択
+selectAllColumnsButton.addEventListener("click", function () {
+  const checkboxes = columnCheckboxes.querySelectorAll(
+    'input[type="checkbox"]',
+  );
+
+  checkboxes.forEach((checkbox) => {
+    checkbox.checked = true;
+  });
+
+  updateColumnSelectionCount();
+});
+
+// すべての列の選択を解除
+deselectAllColumnsButton.addEventListener("click", function () {
+  const checkboxes = columnCheckboxes.querySelectorAll(
+    'input[type="checkbox"]',
+  );
+
+  checkboxes.forEach((checkbox) => {
+    checkbox.checked = false;
+  });
+
+  updateColumnSelectionCount();
+});
+
+// チェックボックスを個別に変更したとき
+columnCheckboxes.addEventListener("change", function () {
+  updateColumnSelectionCount();
+});
 
 // 選択した列を削除
 removeSelectedColumnsButton.addEventListener("click", function () {

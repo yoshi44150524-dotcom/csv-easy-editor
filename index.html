@@ -146,6 +146,22 @@
           <h3 id="columnControlsTitle">列の操作</h3>
           <p id="columnControlsDescription">操作したい列を選択してください。</p>
 
+          <!-- 列の一括選択・解除 -->
+          <div class="column-selection-toolbar">
+            <div class="column-selection-buttons">
+              <button id="selectAllColumnsButton" type="button">
+                すべて選択
+              </button>
+              <button id="deselectAllColumnsButton" type="button">
+                すべて解除
+              </button>
+            </div>
+
+            <span id="columnSelectionCount" class="column-selection-count">
+              0 / 0 列選択中
+            </span>
+          </div>
+
           <div id="columnCheckboxes"></div>
 
           <div class="column-buttons">
