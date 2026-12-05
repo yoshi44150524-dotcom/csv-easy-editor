@@ -763,3 +763,222 @@ button:disabled {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* =========================
+   サービス紹介セクション共通
+========================= */
+
+.feature-section,
+.usecase-section,
+.faq-section {
+  margin-top: 24px;
+}
+
+.feature-section h2,
+.usecase-section h2,
+.faq-section h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  color: #1e293b;
+}
+
+.feature-description,
+.usecase-description,
+.faq-description {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+/* =========================
+   機能紹介
+========================= */
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feature-item {
+  padding: 18px;
+  background-color: #f8fafc;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+}
+
+.feature-item h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  color: #2563eb;
+}
+
+.feature-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+/* =========================
+   利用シーン
+========================= */
+
+.usecase-item {
+  padding: 18px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.usecase-item:first-child {
+  padding-top: 0;
+}
+
+.usecase-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.usecase-item h3 {
+  margin: 0 0 10px;
+  padding-left: 12px;
+  border-left: 3px solid #2563eb;
+  font-size: 16px;
+  color: #1e293b;
+}
+
+.usecase-item p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+/* =========================
+   よくある質問（FAQ）
+========================= */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.faq-item summary {
+  position: relative;
+  padding: 16px 40px 16px 16px;
+  background-color: #f8fafc;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.2s;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary:hover {
+  background-color: #eff6ff;
+}
+
+.faq-item summary:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.faq-item summary::before {
+  content: "Q. ";
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.faq-item summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #64748b;
+  border-bottom: 2px solid #64748b;
+  transform: translateY(-70%) rotate(45deg);
+}
+
+.faq-item[open] summary {
+  background-color: #eff6ff;
+  border-bottom: 1px solid #dce3ec;
+}
+
+.faq-item[open] summary::after {
+  transform: translateY(-30%) rotate(225deg);
+}
+
+.faq-item p {
+  margin: 0;
+  padding: 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #475569;
+}
+
+.faq-item p::before {
+  content: "A. ";
+  color: #2563eb;
+  font-weight: 700;
+}
+
+.faq-guide {
+  margin: 20px 0 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #64748b;
+}
+
+.faq-guide a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* =========================
+   サービス紹介：スマートフォン対応
+========================= */
+
+@media (max-width: 650px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .feature-section h2,
+  .usecase-section h2,
+  .faq-section h2 {
+    font-size: 18px;
+  }
+
+  .feature-item {
+    padding: 14px;
+  }
+
+  .feature-item h3,
+  .usecase-item h3 {
+    font-size: 15px;
+  }
+
+  .faq-item summary {
+    padding: 14px 36px 14px 12px;
+  }
+
+  .faq-item p {
+    padding: 14px 12px;
+  }
+}
